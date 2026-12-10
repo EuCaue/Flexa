@@ -77,7 +77,7 @@ act-deb:
 
 # Lint flatpak manifest via flathub container
 lint-manifest manifest="io.github.eucaue.flexa.json":
-    mkdir -p /tmp/flexa-lintwork && cp "{{manifest}}" /tmp/flexa-lintwork/io.github.eucaue.flexa.json
+    mkdir -p /tmp/flexa-lintwork && cp "{{manifest}}" /tmp/flexa-lintwork/io.github.eucaue.flexa.json && cp "$(dirname "{{manifest}}")/python3-win2xcur.json" /tmp/flexa-lintwork/
     podman run --rm -v "/tmp/flexa-lintwork:/work:U,z" -w /work ghcr.io/flathub-infra/flatpak-builder-lint:unprivileged manifest io.github.eucaue.flexa.json; status=$?; podman unshare chown -R 0:0 /tmp/flexa-lintwork; exit $status
 
 # Lint exported ostree repo via flathub container (run after build with --repo=repo)
@@ -90,8 +90,9 @@ flathub-manifest tag:
     git ls-remote --exit-code --tags origin "refs/tags/{{tag}}" > /dev/null
     mkdir -p dist/flathub
     jq --indent 4 --arg tag "{{tag}}" --arg commit "$(git rev-list -n1 '{{tag}}')" \
-        '(.modules[] | select(.name == "flexa") | .sources) = [{"type": "git", "url": "https://github.com/eucaue/flexa.git", "tag": $tag, "commit": $commit}]' \
+        '(.modules[] | objects | select(.name == "flexa") | .sources) = [{"type": "git", "url": "https://github.com/eucaue/flexa.git", "tag": $tag, "commit": $commit}]' \
         io.github.eucaue.flexa.json > dist/flathub/io.github.eucaue.flexa.json
+    jq --indent 4 . python3-win2xcur.json > dist/flathub/python3-win2xcur.json
 
 # Clean build caches and directories
 clean:

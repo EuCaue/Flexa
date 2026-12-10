@@ -58,8 +58,8 @@ jobs:
           RELEASE_TAG="${{ github.event.inputs.tag_name || github.ref_name }}"
           just flathub-manifest "$RELEASE_TAG"
           EXPECTED_COMMIT="$(git rev-list -n1 "$RELEASE_TAG")"
-          ACTUAL_TAG="$(jq -r '.modules[] | select(.name == "flexa") | .sources[0].tag' dist/flathub/io.github.eucaue.flexa.json)"
-          ACTUAL_COMMIT="$(jq -r '.modules[] | select(.name == "flexa") | .sources[0].commit' dist/flathub/io.github.eucaue.flexa.json)"
+          ACTUAL_TAG="$(jq -r '.modules[] | objects | select(.name == "flexa") | .sources[0].tag' dist/flathub/io.github.eucaue.flexa.json)"
+          ACTUAL_COMMIT="$(jq -r '.modules[] | objects | select(.name == "flexa") | .sources[0].commit' dist/flathub/io.github.eucaue.flexa.json)"
           if [ "$ACTUAL_TAG" != "$RELEASE_TAG" ]; then
             echo "Manifest tag mismatch: expected $RELEASE_TAG, got $ACTUAL_TAG" >&2
             exit 1
@@ -109,7 +109,7 @@ jobs:
           | File | SHA256 Checksum |
           |------|-----------------|
           EOF
-          for f in flexa.flatpak Flexa-Windows-Installer.exe dist/flathub/io.github.eucaue.flexa.json $(find . -name "*.rpm") $(find . -name "*.deb"); do
+          for f in flexa.flatpak Flexa-Windows-Installer.exe dist/flathub/io.github.eucaue.flexa.json dist/flathub/python3-win2xcur.json $(find . -name "*.rpm") $(find . -name "*.deb"); do
             if [ -f "$f" ]; then
               sha=$(sha256sum "$f" | cut -d' ' -f1)
               echo "| \`$(basename $f)\` | \`$sha\` |" >> release_body.md
@@ -128,5 +128,6 @@ jobs:
             flexa.flatpak
             Flexa-Windows-Installer.exe
             dist/flathub/io.github.eucaue.flexa.json
+            dist/flathub/python3-win2xcur.json
             **/*.rpm
             **/*.deb
