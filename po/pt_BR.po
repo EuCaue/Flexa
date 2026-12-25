@@ -192,16 +192,8 @@ msgid "Selected folder is unavailable or has no compatible cursors."
 msgstr "A pasta selecionada não está disponível ou não tem cursores compatíveis."
 
 #: src/main.py:612
-msgid "No Documents folder"
-msgstr "Pasta Documentos não encontrada"
-
-#: src/main.py:614
-msgid ""
-"Flexa could not find your Documents folder. Choose an output folder in "
-"Preferences and try again."
-msgstr ""
-"O Flexa não encontrou sua pasta Documentos. Escolha uma pasta de saída nas "
-"Preferências e tente novamente."
+msgid "Choose an output folder"
+msgstr "Escolha uma pasta de saída"
 
 #: src/main.py:624
 msgid "Output folder unavailable"

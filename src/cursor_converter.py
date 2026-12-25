@@ -34,7 +34,18 @@ SANDBOX_PATH_REPLACEMENTS: tuple[tuple[str, str], ...] = (
 )
 
 _DOCUMENT_PORTAL_ROOT = Path(f"/run/user/{os.getuid()}/doc") if hasattr(os, "getuid") else None
+# Inside the sandbox /run/user/UID/doc is a symlink to this mount, and file
+# choosers may return either spelling.
+_FLATPAK_PORTAL_ROOT = Path("/run/flatpak/doc")
 _IN_FLATPAK = Path("/.flatpak-info").exists()
+
+
+def _portal_root(path: Path) -> Path | None:
+    """Return the document portal root that contains path, if any."""
+    for root in (_DOCUMENT_PORTAL_ROOT, _FLATPAK_PORTAL_ROOT):
+        if root is not None and path.is_relative_to(root):
+            return root
+    return None
 
 
 def host_path(path: str) -> str:
@@ -45,10 +56,11 @@ def host_path(path: str) -> str:
     location in an xattr on the NAME entry.
     """
     value = Path(path)
-    if _DOCUMENT_PORTAL_ROOT is not None and value.is_relative_to(_DOCUMENT_PORTAL_ROOT):
-        parts = value.relative_to(_DOCUMENT_PORTAL_ROOT).parts
+    root = _portal_root(value)
+    if root is not None:
+        parts = value.relative_to(root).parts
         if len(parts) >= 2:
-            entry = _DOCUMENT_PORTAL_ROOT / parts[0] / parts[1]
+            entry = root / parts[0] / parts[1]
             try:
                 real = os.getxattr(entry, "user.document-portal.host-path")
                 return str(Path(os.fsdecode(real.rstrip(b"\0"))).joinpath(*parts[2:]))
@@ -64,7 +76,7 @@ def host_path(path: str) -> str:
 def stored_path(path: str) -> str:
     """Prefer the host path when the sandbox can also reach it directly."""
     mapped = host_path(path)
-    if _DOCUMENT_PORTAL_ROOT is not None and Path(path).is_relative_to(_DOCUMENT_PORTAL_ROOT):
+    if _portal_root(Path(path)) is not None:
         return mapped if Path(mapped).exists() else path
     return mapped
 
@@ -93,17 +105,16 @@ def split_portal_path(path: str) -> tuple[str, str]:
 def documents_dir() -> Path | None:
     """Return the user's documents directory, or None when there is no safe one.
 
-    The folder is localized (e.g. ~/Documentos), so it cannot be hardcoded;
-    Flatpak's --filesystem=xdg-documents grant exposes this same path. Inside
-    Flatpak an unset documents dir means $HOME/Documents is a private tmpfs, so
-    the caller must ask the user instead of writing there.
+    The folder is localized (e.g. ~/Documentos), so it cannot be hardcoded.
+    Inside Flatpak the sandbox has no access to it ($HOME/Documents is a
+    private tmpfs), so the caller must ask the user for a folder instead.
     """
     if os.name == "nt":
         return Path.home() / "Documents"
+    if _IN_FLATPAK:
+        return None
     special = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOCUMENTS)
-    if special:
-        return Path(special)
-    return None if _IN_FLATPAK else Path.home() / "Documents"
+    return Path(special) if special else Path.home() / "Documents"
 
 
 class ConversionStatus(Enum):

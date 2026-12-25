@@ -41,6 +41,7 @@ from .cursor_converter import (
     documents_dir,
     host_path,
     short_home,
+    split_portal_path,
     stored_path,
 )
 from .debug import debug
@@ -612,7 +613,7 @@ class FlexaApplication(Adw.Application):
         portal_raw = self.settings.get_string(f"{output_key}-portal")
         output_dir = resolve_output_dir(raw, output_key, portal_raw)
         if output_dir is None:
-            self._show_missing_documents_dialog()
+            self._pick_output_dir(output_key)
             return
         error = _validate_output_dir(output_dir)
         if error:
@@ -644,17 +645,24 @@ class FlexaApplication(Adw.Application):
         converter.add_many([Path(f.folder_path) for f in self.folder_rows[mode]])
         converter.start()
 
-    def _show_missing_documents_dialog(self):
-        dialog = Adw.AlertDialog(
-            heading=_("No Documents folder"),
-            body=_(
-                "Flexa could not find your Documents folder. "
-                "Choose an output folder in Preferences and try again."
-            ),
-        )
-        dialog.add_response("close", _("Close"))
-        dialog.set_default_response("close")
-        dialog.present(self.window)
+    def _pick_output_dir(self, key: str):
+        """Ask for an output folder (no default inside Flatpak), then convert."""
+        dialog = Gtk.FileDialog(title=_("Choose an output folder"))
+
+        def _on_finish(dialog: Gtk.FileDialog, result: Gio.AsyncResult) -> None:
+            try:
+                folder = dialog.select_folder_finish(result)
+            except GLib.GError as err:
+                debug(f"Folder selection error: {err}")
+                return
+            path = folder.get_path() if folder else None
+            if path:
+                display, portal = split_portal_path(path)
+                self.settings.set_string(key, display)
+                self.settings.set_string(f"{key}-portal", portal)
+                self.on_convert_files(None)
+
+        dialog.select_folder(parent=self.window, callback=_on_finish)
 
     def _show_output_dir_error_dialog(self, error: str):
         dialog = Adw.AlertDialog(

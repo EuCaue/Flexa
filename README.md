@@ -198,7 +198,7 @@ Select the target mode (To Linux / To Windows), add cursor folders via **+** or 
 
 ### Output
 
-Each theme is saved as its own subfolder (named after the source folder) inside your configured output directory. By default, this is `~/.local/share/icons` (when converting to Linux) and `~/Documents/Windows Cursors` (when converting to Windows). Defaults adjust on Windows.
+Each theme is saved as its own subfolder (named after the source folder) inside your configured output directory. By default, this is `~/.local/share/icons` (when converting to Linux) and `~/Documents/Windows Cursors` (when converting to Windows). Defaults adjust on Windows. The Flatpak has no default for converting to Windows and asks for a folder on the first conversion.
 
 ## Contributing
 

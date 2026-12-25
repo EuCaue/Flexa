@@ -198,13 +198,7 @@ msgid "Cancel"
 msgstr ""
 
 #: src/main.py:622
-msgid "No Documents folder"
-msgstr ""
-
-#: src/main.py:624
-msgid ""
-"Flexa could not find your Documents folder. Choose an output folder in "
-"Preferences and try again."
+msgid "Choose an output folder"
 msgstr ""
 
 #: src/main.py:628 src/main.py:637 src/main.py:647 src/main.py:662

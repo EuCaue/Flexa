@@ -69,7 +69,12 @@ def _documents_dir(home: Path, in_flatpak: bool) -> str:
 
 def test_documents_dir_honors_xdg_documents_dir(tmp_path):
     home = _fake_home(tmp_path, "Documentos")
-    assert _documents_dir(home, in_flatpak=True) == str(home / "Documentos")
+    assert _documents_dir(home, in_flatpak=False) == str(home / "Documentos")
+
+
+def test_documents_dir_none_in_flatpak_even_with_xdg_dir(tmp_path):
+    home = _fake_home(tmp_path, "Documentos")
+    assert _documents_dir(home, in_flatpak=True) == "None"
 
 
 def test_documents_dir_falls_back_native_without_xdg_dir(tmp_path):
@@ -87,7 +92,7 @@ def test_default_windows_output_uses_documents_dir(tmp_path):
     output = _run(
         home,
         "import flexa.cursor_converter as cc\n"
-        "cc._IN_FLATPAK = True\n"
+        "cc._IN_FLATPAK = False\n"
         "from flexa.main import _default_output_dir\n"
         "print(_default_output_dir('output-dir-windows'))",
     )
@@ -159,6 +164,22 @@ def test_split_portal_path_returns_host_and_portal(tmp_path):
         f"print(*cc.split_portal_path({str(entry)!r}), sep='|')",
     )
     assert output == "/home/caue/custom-folder-windows|" + str(entry)
+
+
+def test_split_portal_path_accepts_flatpak_doc_mount(tmp_path):
+    home = _fake_home(tmp_path, None)
+    portal_root = tmp_path / "flatpak-doc"
+    entry = portal_root / "id" / "out"
+    entry.mkdir(parents=True)
+    os.setxattr(entry, "user.document-portal.host-path", b"/home/caue/out\x00")
+    output = _run(
+        home,
+        "from pathlib import Path\n"
+        "import flexa.cursor_converter as cc\n"
+        f"cc._FLATPAK_PORTAL_ROOT = Path({str(portal_root)!r})\n"
+        f"print(*cc.split_portal_path({str(entry)!r}), sep='|')",
+    )
+    assert output == "/home/caue/out|" + str(entry)
 
 
 def test_empty_output_dir_still_needs_documents_in_flatpak(tmp_path):
