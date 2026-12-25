@@ -1,3 +1,11 @@
+flexa (1.2.10-1) unstable; urgency=medium
+
+  * Ask for an output folder on the first Linux to Windows conversion in Flatpak
+  * Drop the Documents folder permission from the Flatpak
+  * Show real folder paths instead of document portal paths
+
+ -- caue <caue@fedora>  Fri, 25 Dec 2026 22:40:00 +0000
+
 flexa (1.2.9-1) unstable; urgency=medium
 
   * Refresh the fallback theme list after conversions

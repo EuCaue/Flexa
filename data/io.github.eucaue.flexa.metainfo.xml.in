@@ -47,12 +47,22 @@
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/eucaue/flexa/v1.2.9/flexa.png</image>
+      <image>https://raw.githubusercontent.com/eucaue/flexa/v1.2.10/flexa.png</image>
       <caption>Windows cursor themes added for conversion to Linux</caption>
     </screenshot>
   </screenshots>
 
   <releases>
+    <release version="1.2.10" date="2026-12-25">
+      <description translate="no">
+        <p>Flatpak output folder changes</p>
+        <ul>
+          <li>Ask for an output folder on the first Linux to Windows conversion in Flatpak</li>
+          <li>Drop the Documents folder permission from the Flatpak</li>
+          <li>Show real folder paths instead of document portal paths</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.9" date="2026-11-08">
       <description translate="no">
         <p>Fallback list and Preferences fixes</p>

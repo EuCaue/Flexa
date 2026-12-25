@@ -1,7 +1,7 @@
 %global appid io.github.eucaue.flexa
 %global debug_package %{nil}
 Name:           flexa
-Version:        1.2.9
+Version:        1.2.10
 Release:        1%{?dist}
 Summary:        Convert Windows cursor themes to Linux format
 License:        GPL-3.0-or-later
@@ -57,6 +57,11 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appid}.desktop
 %{_datadir}/icons/hicolor/symbolic/apps/%{appid}-symbolic.svg
 
 %changelog
+* Fri Dec 25 2026 caue <caue@fedora> - 1.2.10-1
+- Ask for an output folder on the first Linux to Windows conversion in Flatpak
+- Drop the Documents folder permission from the Flatpak
+- Show real folder paths instead of document portal paths
+
 * Sun Nov 08 2026 caue <caue@fedora> - 1.2.9-1
 - Refresh the fallback theme list after conversions
 - Keep Preferences responsive with large theme lists
