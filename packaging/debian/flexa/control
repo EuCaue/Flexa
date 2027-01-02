@@ -44,5 +44,6 @@ Description: Convert Windows cursor themes to Linux format
  output directory instantly.
  .
  The output directory is configurable in Preferences and defaults
- to ~/.local/share/icons, so converted themes are immediately
- available in GNOME Settings → Appearance.
+ to ~/.local/share/icons, where desktops look for cursor themes.
+ Flexa does not apply the theme: select it in GNOME Tweaks or in
+ the cursor settings of your desktop.

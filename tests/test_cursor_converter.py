@@ -153,20 +153,11 @@ def test_linux_fallback_copy_preserves_existing_files(tmp_path: Path) -> None:
 
 def test_host_path_maps_known_sandbox_icon_paths() -> None:
     # Known sandbox path mapping
-    assert (
-        host_path("/run/host/share/icons/Adwaita")
-        == "/usr/share/icons/Adwaita"
-    )
-    assert (
-        host_path("/run/host/share/icons")
-        == "/usr/share/icons"
-    )
+    assert host_path("/run/host/share/icons/Adwaita") == "/usr/share/icons/Adwaita"
+    assert host_path("/run/host/share/icons") == "/usr/share/icons"
 
     # Unrelated path should remain unchanged
-    assert (
-        host_path("/home/caue/custom/icons")
-        == "/home/caue/custom/icons"
-    )
+    assert host_path("/home/caue/custom/icons") == "/home/caue/custom/icons"
 
 
 def _xcursor_bytes(width: int, height: int, pixels: bytes, *, size: int = 32) -> bytes:
@@ -223,7 +214,9 @@ def test_scalable_cursors_skip_bad_files_and_their_aliases(tmp_path: Path) -> No
         "hotspot_y": 2,
         "nominal_size": 32,
     }
-    assert (scalable_dir / "arrow" / "arrow-00.svg").is_file()
+    svg = (scalable_dir / "arrow" / "arrow-00.svg").read_text(encoding="utf-8")
+    assert "data:image/png;base64," in svg
+    assert "pixelated" not in svg
     assert (scalable_dir / "default").resolve() == (scalable_dir / "arrow").resolve()
     assert not (scalable_dir / "wait").exists()
     assert not (scalable_dir / "watch").is_symlink()

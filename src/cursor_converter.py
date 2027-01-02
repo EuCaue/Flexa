@@ -792,7 +792,6 @@ class CursorConverter(BaseCursorConverter):
                     f'width="{frame.width}" height="{frame.height}" '
                     f'viewBox="0 0 {frame.width} {frame.height}">'
                     f'<image width="{frame.width}" height="{frame.height}" '
-                    'style="image-rendering:pixelated" '
                     f'xlink:href="data:image/png;base64,{png}"/></svg>\n',
                     encoding="utf-8",
                 )

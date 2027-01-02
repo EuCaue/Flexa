@@ -459,7 +459,7 @@ class FlexaApplication(Adw.Application):
         check = Gtk.Image(icon_name="object-select-symbolic")
         check.add_css_class("success")
 
-        error = Gtk.Image(icon_name="dialog-error-symbolic")
+        error = Gtk.Image(icon_name="process-stop-symbolic")
         error.add_css_class("error")
 
         status_stack.add_named(idle, "idle")

@@ -200,6 +200,16 @@ Select the target mode (To Linux / To Windows), add cursor folders via **+** or 
 
 Each theme is saved as its own subfolder (named after the source folder) inside your configured output directory. By default, this is `~/.local/share/icons` (when converting to Linux) and `~/Documents/Windows Cursors` (when converting to Windows). Defaults adjust on Windows. The Flatpak has no default for converting to Windows and asks for a folder on the first conversion.
 
+### Applying a converted theme on Linux
+
+Flexa converts themes but does not apply them. On GNOME, select the theme in GNOME Tweaks under **Appearance → Cursor**, or run:
+
+```bash
+gsettings set org.gnome.desktop.interface cursor-theme "Theme Name"
+```
+
+Replace `Theme Name` with the name of the theme's folder in `~/.local/share/icons`. On other desktops, use their cursor settings.
+
 ## Contributing
 
 Contributions are welcome!

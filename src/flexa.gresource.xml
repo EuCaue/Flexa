@@ -10,5 +10,6 @@
   </gresource>
   <gresource prefix="/io/github/eucaue/flexa/icons/symbolic/apps">
     <file alias="io.github.eucaue.flexa-symbolic.svg">../data/icons/hicolor/symbolic/apps/io.github.eucaue.flexa-symbolic.svg</file>
+    <file alias="flexa-windows-symbolic.svg">../data/icons/hicolor/symbolic/apps/flexa-windows-symbolic.svg</file>
   </gresource>
 </gresources>

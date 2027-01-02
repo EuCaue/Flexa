@@ -108,7 +108,7 @@
                   <object class="AdwViewStackPage">
                     <property name="name">to-windows</property>
                     <property name="title" translatable="yes">To Windows</property>
-                    <property name="icon-name">application-x-executable-symbolic</property>
+                    <property name="icon-name">flexa-windows-symbolic</property>
                     <property name="child">
                       <object class="GtkBox">
                         <property name="orientation">vertical</property>
