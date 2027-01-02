@@ -22,8 +22,9 @@
     </p>
     <p>
       The output directory is configurable in Preferences and defaults
-      to ~/.local/share/icons, so converted themes are immediately
-      available in GNOME Settings → Appearance.
+      to ~/.local/share/icons, where desktops look for cursor themes.
+      Flexa does not apply the theme: select it in GNOME Tweaks or in
+      the cursor settings of your desktop.
     </p>
   </description>
 
@@ -47,12 +48,22 @@
 
   <screenshots>
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/eucaue/flexa/v1.2.10/flexa.png</image>
+      <image>https://raw.githubusercontent.com/eucaue/flexa/v1.2.11/flexa.png</image>
       <caption>Windows cursor themes added for conversion to Linux</caption>
     </screenshot>
   </screenshots>
 
   <releases>
+    <release version="1.2.11" date="2027-01-01">
+      <description translate="no">
+        <p>Cursor rendering and icon fixes</p>
+        <ul>
+          <li>Fix pixelated cursors on GNOME 51 when a converted theme is scaled</li>
+          <li>Bundle the Windows tab icon so it shows with any icon theme</li>
+          <li>Explain how to apply a converted theme on Linux</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.10" date="2026-12-25">
       <description translate="no">
         <p>Flatpak output folder changes</p>

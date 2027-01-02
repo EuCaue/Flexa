@@ -1,7 +1,7 @@
 %global appid io.github.eucaue.flexa
 %global debug_package %{nil}
 Name:           flexa
-Version:        1.2.10
+Version:        1.2.11
 Release:        1%{?dist}
 Summary:        Convert Windows cursor themes to Linux format
 License:        GPL-3.0-or-later
@@ -57,6 +57,11 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{appid}.desktop
 %{_datadir}/icons/hicolor/symbolic/apps/%{appid}-symbolic.svg
 
 %changelog
+* Fri Jan 01 2027 caue <caue@fedora> - 1.2.11-1
+- Fix pixelated cursors on GNOME 51 when a converted theme is scaled
+- Bundle the Windows tab icon so it shows with any icon theme
+- Explain how to apply a converted theme on Linux
+
 * Fri Dec 25 2026 caue <caue@fedora> - 1.2.10-1
 - Ask for an output folder on the first Linux to Windows conversion in Flatpak
 - Drop the Documents folder permission from the Flatpak
